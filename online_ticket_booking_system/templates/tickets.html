@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">My Bookings & E-Tickets</h3>
+{% for b in bookings %}
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <h5>{{ b.service_code }}: {{ b.route }} (Seat {{ b.seat_no }})</h5>
+      <span class="badge bg-primary">{{ b.status }}</span>
+    </div>
+    <p class="mb-1">Total Fare: <strong>₹{{ b.total_fare }}</strong> | Passengers: {{ b.passengers }}</p>
+    {% if b.ticket %}
+      <p class="mb-2 text-success">E-Ticket No: <strong>{{ b.ticket.e_ticket_no }}</strong></p>
+    {% endif %}
+    {% if b.status == 'CONFIRMED' %}
+      <form method="post" action="{{ url_for('cancel_ticket', booking_id=b.booking_id) }}">
+        <button type="submit" class="btn btn-outline-danger btn-sm">Cancel Ticket</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% else %}
+<div class="alert alert-info">No bookings yet.</div>
+{% endfor %}
+{% endblock %}

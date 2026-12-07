@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Lock Seat & Confirm Booking ({{ schedule.service_code }})</h3>
+<form method="post" class="card p-4 shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Available / Locked Seats</label>
+    <select name="seat_no" class="form-select" required>
+      {% for seat in schedule.seats %}
+        <option value="{{ seat.seat_no }}" {% if seat.status != 'AVAILABLE' %}disabled{% endif %}>
+          Seat {{ seat.seat_no }} ({{ seat.status }})
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Passengers</label>
+    <input type="number" name="passengers" class="form-control" value="1" min="1" max="6" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Promo Discount (₹)</label>
+    <input type="number" name="discount" class="form-control" value="0" min="0">
+  </div>
+  <button type="submit" class="btn btn-primary">Lock Seat, Pay & Issue E-Ticket</button>
+</form>
+{% endblock %}
